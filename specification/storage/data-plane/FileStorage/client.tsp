@@ -87,8 +87,11 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
 
 @@alternateType(AccessPolicy.start, utcDateTime, "go");
 @@alternateType(AccessPolicy.expiry, utcDateTime, "go");
+@@alternateType(BlockDeviceItem.name, string, "go");
+@@alternateType(CharDeviceItem.name, string, "go");
 @@alternateType(ContentCrc64ResponseHeader.contentCrc64, bytes, "go");
 @@alternateType(DirectoryItem.name, string, "go");
+@@alternateType(FifoItem.name, string, "go");
 @@alternateType(FileItem.name, string, "go");
 @@alternateType(FileChangeTimeResponseHeader.fileChangeTime, utcDateTime, "go");
 @@alternateType(
@@ -133,6 +136,12 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
   "go"
 );
 @@alternateType(ShareQuotaOptionalHeader.quota, int64, "go");
+@@alternateType(SocketItem.name, string, "go");
+@@alternateType(SymLinkItem.name, string, "go");
+@@clientName(BlockDeviceItem, "BlockDevice", "go");
+@@clientName(BlockDeviceItem.fileId, "ID", "go");
+@@clientName(CharDeviceItem, "CharDevice", "go");
+@@clientName(CharDeviceItem.fileId, "ID", "go");
 @@clientName(ClientRequestIdParameter.clientRequestId, "RequestID", "go");
 @@clientName(CopyStatus, "CopyStatusType", "go");
 @@clientName(CorsRule, "CORSRule", "go");
@@ -145,14 +154,29 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
   "go"
 );
 @@clientName(EtagResponseHeader.etag, "ETag", "go");
+@@clientName(FifoItem, "Fifo", "go");
+@@clientName(FifoItem.fileId, "ID", "go");
 @@clientName(FileItem, "File", "go");
 @@clientName(FileItem.fileId, "ID", "go");
+@@clientName(
+  FilesAndDirectoriesListSegment.blockDeviceItems,
+  "BlockDevices",
+  "go"
+);
+@@clientName(
+  FilesAndDirectoriesListSegment.charDeviceItems,
+  "CharDevices",
+  "go"
+);
 @@clientName(
   FilesAndDirectoriesListSegment.directoryItems,
   "Directories",
   "go"
 );
+@@clientName(FilesAndDirectoriesListSegment.fifoItems, "Fifos", "go");
 @@clientName(FilesAndDirectoriesListSegment.fileItems, "Files", "go");
+@@clientName(FilesAndDirectoriesListSegment.socketItems, "Sockets", "go");
+@@clientName(FilesAndDirectoriesListSegment.symLinkItems, "SymLinks", "go");
 @@clientName(FileSmtPropertyResponseHeaders.fileId, "ID", "go");
 @@clientName(FileSmtPropertyResponseHeaders.fileParentId, "ParentID", "go");
 @@clientName(HandleItem, "Handle", "go");
@@ -214,7 +238,11 @@ model SignedIdentifiersGo is Array<SignedIdentifier>;
   "go"
 );
 @@clientName(SmbMultichannel, "SMBMultichannel", "go");
+@@clientName(SocketItem, "Socket", "go");
+@@clientName(SocketItem.fileId, "ID", "go");
 @@clientName(StorageServiceProperties.cors, "CORS", "go");
+@@clientName(SymLinkItem, "SymLink", "go");
+@@clientName(SymLinkItem.fileId, "ID", "go");
 @@clientName(UserDelegationKey.signedOid, "SignedOID", "go");
 @@clientName(UserDelegationKey.signedTid, "SignedTID", "go");
 #suppress "@azure-tools/typespec-client-generator-core/client-option"
